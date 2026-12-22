@@ -1,0 +1,14 @@
+services:
+  typetype-warp-watchdog:
+    build: ./warp-watchdog
+    image: typetype-warp-watchdog:local
+    container_name: typetype-warp-watchdog
+    restart: unless-stopped
+    depends_on:
+      typetype-warp-http:
+        condition: service_started
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    mem_limit: 64m
+    mem_reservation: 16m
+    networks: [default]

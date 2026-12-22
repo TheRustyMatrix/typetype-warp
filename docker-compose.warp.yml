@@ -1,0 +1,24 @@
+services:
+  typetype-warp:
+    image: caomingjun/warp:latest
+    container_name: typetype-warp
+    restart: unless-stopped
+    cap_add: [NET_ADMIN]
+    environment: [WARP_SLEEP=2]
+    ports: ["127.0.0.1:40000:1080"]
+    volumes: ["./warp-data:/var/lib/cloudflare-warp"]
+    mem_limit: 256m
+    mem_reservation: 64m
+    networks: [default]
+
+  typetype-warp-http:
+    build: ./warp-proxy
+    image: typetype-warp-http:local
+    container_name: typetype-warp-http
+    restart: unless-stopped
+    depends_on:
+      typetype-warp:
+        condition: service_healthy
+    mem_limit: 64m
+    mem_reservation: 16m
+    networks: [default]
