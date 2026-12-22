@@ -4,12 +4,14 @@ Repository: https://github.com/TheRustyMatrix/typetype-warp
 
 ## Setup Instructions
 
-1. Clone or pull the repository files into your `typetype-stack` directory:
+1. In your `typetype-stack` directory, clone the repository and copy its files next to TypeType's `docker-compose.yml`:
 
 ```bash
 git clone https://github.com/TheRustyMatrix/typetype-warp.git
-git pull
+cp -r typetype-warp/docker-compose.*.yml typetype-warp/warp-proxy typetype-warp/warp-watchdog .
 ```
+
+To update later, run `git -C typetype-warp pull` and repeat the `cp` command.
 
 2. Add this line to your local `.env` file (do not commit secrets or session keys):
 
@@ -33,7 +35,7 @@ docker compose -f docker-compose.yml -f docker-compose.warp.yml up -d
 
 ```bash
 chmod +x warp-watchdog/watchdog.sh
-docker compose -f docker-compose.warp-watchdog.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.warp.yml -f docker-compose.warp-watchdog.yml up -d
 ```
 
 6. Verify IPv4 and IPv6 WARP status:
@@ -52,7 +54,7 @@ docker exec typetype-stack-typetype-token-1 sh -c '
   curl -sS -m 10 -x http://typetype-warp-http:8118 -o /dev/null \
     -w "http_proxy=%{http_code} t=%{time_total}s\n" \
     -X POST -H "Content-Type: application/json" \
-    -d '''{"context":{"client":{"clientName":"MWEB","clientVersion":"2.20260101.00.00"}},"videoId":"RmkwLR17WoY"}''' \
+    -d '\''{"context":{"client":{"clientName":"MWEB","clientVersion":"2.20260101.00.00"}},"videoId":"RmkwLR17WoY"}'\'' \
     "https://www.youtube.com/youtubei/v1/player?prettyPrint=false&alt=json"
 '
 ```
