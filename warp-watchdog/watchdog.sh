@@ -33,7 +33,7 @@ rotation_count_last_hour() {
     echo 0
   else
     echo "$ROTATION_TIMESTAMPS" | wc -w | tr -d ' '
-  if
+  fi
 }
 
 wait_for_warp_on() {
